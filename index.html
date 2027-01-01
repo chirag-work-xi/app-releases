@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Briotechno Mobile Apps Hub · v1.0.0</title>
+  <meta name="description" content="Download hub for all 10 signed Android release APKs (v1.0.0).">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --bg-accent: radial-gradient(circle at 12% 0%, #e0e7ff 0%, rgba(248, 250, 252, 0) 45%),
+                   radial-gradient(circle at 88% 8%, #dbeafe 0%, rgba(248, 250, 252, 0) 42%);
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-text: #ffffff;
+      --green-bg: #dcfce7;
+      --green-fg: #166534;
+      --green-dot: #16a34a;
+      --amber-bg: #fef3c7;
+      --amber-fg: #92400e;
+      --amber-dot: #d97706;
+      --slate-bg: #e2e8f0;
+      --slate-fg: #334155;
+      --slate-dot: #64748b;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -16px rgba(15, 23, 42, 0.16);
+      --radius: 16px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --bg-accent: radial-gradient(circle at 12% 0%, rgba(37, 99, 235, 0.22) 0%, rgba(11, 17, 32, 0) 48%),
+                     radial-gradient(circle at 88% 8%, rgba(16, 185, 129, 0.14) 0%, rgba(11, 17, 32, 0) 42%);
+        --surface: #111827;
+        --surface-subtle: #1e293b;
+        --border: #1f2937;
+        --text: #f8fafc;
+        --text-muted: #cbd5e1;
+        --text-soft: #94a3b8;
+        --primary: #3b82f6;
+        --primary-hover: #2563eb;
+        --primary-text: #ffffff;
+        --green-bg: rgba(22, 163, 74, 0.18);
+        --green-fg: #86efac;
+        --green-dot: #4ade80;
+        --amber-bg: rgba(217, 119, 6, 0.2);
+        --amber-fg: #fcd34d;
+        --amber-dot: #fbbf24;
+        --slate-bg: rgba(100, 116, 139, 0.24);
+        --slate-fg: #cbd5e1;
+        --slate-dot: #94a3b8;
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 28px -18px rgba(0, 0, 0, 0.65);
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-accent);
+      background-repeat: no-repeat;
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 16px 48px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 40px 24px 64px;
+      }
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+
+    @media (min-width: 640px) {
+      .hero {
+        padding: 32px;
+      }
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--primary);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      max-width: 100%;
+    }
+
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green-dot);
+      flex-shrink: 0;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 5vw, 34px);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      font-weight: 750;
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 72ch;
+    }
+
+    .hero-meta {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .hero-meta strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .section {
+      margin-top: 32px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding: 0 2px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .section-count {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-soft);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      min-width: 0;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      word-break: break-word;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .badge-live {
+      background: var(--green-bg);
+      color: var(--green-fg);
+    }
+
+    .badge-live::before {
+      background: var(--green-dot);
+    }
+
+    .badge-ready {
+      background: var(--amber-bg);
+      color: var(--amber-fg);
+    }
+
+    .badge-ready::before {
+      background: var(--amber-dot);
+    }
+
+    .badge-none {
+      background: var(--slate-bg);
+      color: var(--slate-fg);
+    }
+
+    .badge-none::before {
+      background: var(--slate-dot);
+    }
+
+    .pkg {
+      display: inline-block;
+      max-width: 100%;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px 8px;
+      margin-bottom: 12px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .summary {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+      flex: 1 1 auto;
+    }
+
+    .specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      background: var(--surface-subtle);
+      border-radius: 10px;
+      font-size: 12px;
+    }
+
+    .spec-label {
+      display: block;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    .spec-value {
+      font-weight: 650;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    .spec-value.mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: var(--primary-text);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 650;
+      transition: background-color 0.15s ease;
+      text-align: center;
+      word-break: break-word;
+    }
+
+    .btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .filename {
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--text-soft);
+      text-align: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      overflow-wrap: anywhere;
+    }
+
+    .footer {
+      margin-top: 40px;
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-title {
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .footer ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .footer li {
+      margin-bottom: 4px;
+    }
+
+    .footer-note {
+      margin: 12px 0 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .footer-note a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .footer-note a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          v1.0.0 &middot; 1 Jan 2027 &middot; 10/10 Signed Release APKs
+        </span>
+      </div>
+      <h1>Briotechno Mobile Apps Hub</h1>
+      <p class="hero-sub">
+        Direct downloads for the latest signed Android release builds. Binaries are served directly from GitHub Releases with zero source code published.
+      </p>
+      <div class="hero-meta">
+        <span><strong>ABI:</strong> arm64-v8a + armeabi-v7a</span>
+        <span><strong>Signing:</strong> Same persistent signing keystore for seamless in-place updates</span>
+      </div>
+      <div class="legend" aria-label="FCM status legend">
+        <span class="badge badge-live">LIVE FCM</span>
+        <span class="badge badge-ready">FCM Ready</span>
+        <span class="badge badge-none">No FCM</span>
+      </div>
+    </header>
+
+    <section class="section" aria-labelledby="platform-heading">
+      <div class="section-header">
+        <h2 id="platform-heading" class="section-title">Platform Apps (6)</h2>
+        <span class="section-count">6 APKs</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <h3 class="app-title">BigDream365 Platform</h3>
+            <span class="badge badge-ready">FCM Ready</span>
+          </div>
+          <span class="pkg">com.briotechno.bigdream365</span>
+          <p class="summary">Latest signed platform build with conditional FCM initialization ready for Firebase config.</p>
+          <div class="specs">
+            <div>
+              <span class="spec-label">Size</span>
+              <span class="spec-value">23.33 MB</span>
+            </div>
+            <div>
+              <span class="spec-label">Commit</span>
+              <span class="spec-value mono">aa87d52</span>
+            </div>
+          </div>
+          <a class="btn" href="https://github.com/chirag-work-xi/app-releases/releases/download/v1.0.0/BigDream365-Platform.apk" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download APK
+          </a>
+          <div class="filename">BigDream365-Platform.apk</div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3 class="app-title">Prime555</h3>
+            <span class="badge badge-ready">FCM Ready</span>
+          </div>
+          <span class="pkg">com.briotechno.prime555</span>
+          <p class="summary">Latest signed platform build with conditional FCM initialization ready for Firebase config.</p>
+          <div class="specs">
+            <div>
+              <span class="spec-label">Size</span>
+              <span class="spec-value">24.14 MB</span>
+            </div>
+            <div>
+              <span class="spec-label">Commit</span>
+              <span class="spec-value mono">9139b8d</span>
+            </div>
+          </div>
+          <a class="btn" href="https://github.com/chirag-work-xi/app-releases/releases/download/v1.0.0/Prime555.apk" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download APK
+          </a>
+          <div class="filename">Prime555.apk</div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3 class="app-title">FairPlay365</h3>
+            <span class="badge badge-ready">FCM Ready</span>
+          </div>
+          <span class="pkg">com.briotechno.fairplay365</span>
+          <p class="summary">Latest signed platform build with conditional FCM initialization ready for Firebase config.</p>
+          <div class="specs">
+            <div>
+              <span class="spec-label">Size</span>
+              <span class="spec-value">24.53 MB</span>
+            </div>
+            <div>
+              <span class="spec-label">Commit</span>
+              <span class="spec-value mono">18fdac8</span>
+            </div>
+          </div>
+          <a class="btn" href="https://github.com/chirag-work-xi/app-releases/releases/download/v1.0.0/FairPlay365.apk" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download APK
+          </a>
+          <div class="filename">FairPlay365.apk</div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3 class="app-title">FairPlay555</h3>
+            <span class="badge badge-ready">FCM Ready</span>
+          </div>
+          <span class="pkg">com.briotechno.fairplay555</span>
+          <p class="summary">Latest signed platform build with conditional FCM initialization ready for Firebase config.</p>
+          <div class="specs">
+            <div>
+              <span class="spec-label">Size</span>
+              <span class="spec-value">22.72 MB</span>
+            </div>
+            <div>
+              <span class="spec-label">Commit</span>
+              <span class="spec-value mono">b73f167</span>
+            </div>
+          </div>
+          <a class="btn" href="https://github.com/chirag-work-xi/app-releases/releases/download/v1.0.0/FairPlay555.apk" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download APK
+          </a>
+          <div class="filename">FairPlay555.apk</div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3 class="app-title">Winbuzz365</h3>
+            <span class="badge badge-ready">FCM Ready</span>
+          </div>
+          <span class="pkg">com.briotechno.winbuzz365</span>
+          <p class="summary">Renamed unique package ID (no collision) with conditional FCM initialization ready.</p>
+          <div class="specs">
+            <div>
+              <span class="spec-label">Size</span>
+              <span class="spec-value">24.31 MB</span>
+            </div>
+            <div>
+              <span class="spec-label">Commit</span>
+              <span class="spec-value mono">f602260</span>
+            </div>
+          </div>
+          <a class="btn" href="https://github.com/chirag-work-xi/app-releases/releases/download/v1.0.0/winbuzz365.apk" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download APK
+          </a>
+          <div class="filename">winbuzz365.apk</div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3 class="app-title">Winbuzz555</h3>
+            <span class="badge badge-ready">FCM Ready</span>
+          </div>
+          <span class="pkg">com.briotechno.winbuzz555</span>
+          <p class="summary">Latest signed platform build with conditional FCM initialization ready for Firebase config.</p>
+          <div class="specs">
+            <div>
+              <span class="spec-label">Size</span>
+              <span class="spec-value">23.57 MB</span>
+            </div>
+            <div>
+              <span class="spec-label">Commit</span>
+              <span class="spec-value mono">65b2605</span>
+            </div>
+          </div>
+          <a class="btn" href="https://github.com/chirag-work-xi/app-releases/releases/download/v1.0.0/winbuzz555.apk" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download APK
+          </a>
+          <div class="filename">winbuzz555.apk</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="admin-heading">
+      <div class="section-header">
+        <h2 id="admin-heading" class="section-title">CRM Admin Apps (2)</h2>
+        <span class="section-count">2 APKs</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <h3 class="app-title">CRMBD365 Admin</h3>
+            <span class="badge badge-none">No FCM</span>
+          </div>
+          <span class="pkg">com.crmbd365.admin</span>
+          <p class="summary">Dashboard routing fixed (<code>/dashboard</code>). Push notifications not enabled in this build.</p>
+          <div class="specs">
+            <div>
+              <span class="spec-label">Size</span>
+              <span class="spec-value">23.87 MB</span>
+            </div>
+            <div>
+              <span class="spec-label">Commit</span>
+              <span class="spec-value mono">e3c1687</span>
+            </div>
+          </div>
+          <a class="btn" href="https://github.com/chirag-work-xi/app-releases/releases/download/v1.0.0/crmbd365-admin.apk" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download APK
+          </a>
+          <div class="filename">crmbd365-admin.apk</div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3 class="app-title">PrimeCRM Admin</h3>
+            <span class="badge badge-none">No FCM</span>
+          </div>
+          <span class="pkg">com.primecrm.admin</span>
+          <p class="summary">Dashboard routing fixed (<code>/dashboard</code>). Push notifications not enabled in this build.</p>
+          <div class="specs">
+            <div>
+              <span class="spec-label">Size</span>
+              <span class="spec-value">24.33 MB</span>
+            </div>
+            <div>
+              <span class="spec-label">Commit</span>
+              <span class="spec-value mono">14661bf</span>
+            </div>
+          </div>
+          <a class="btn" href="https://github.com/chirag-work-xi/app-releases/releases/download/v1.0.0/primecrm-admin.apk" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download APK
+          </a>
+          <div class="filename">primecrm-admin.apk</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="employee-heading">
+      <div class="section-header">
+        <h2 id="employee-heading" class="section-title">CRM Employee Apps (2)</h2>
+        <span class="section-count">2 APKs</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <h3 class="app-title">CRMBD365 Employee</h3>
+            <span class="badge badge-live">LIVE FCM</span>
+          </div>
+          <span class="pkg">com.bigdream365.employee</span>
+          <p class="summary">Signed release build with live Firebase Cloud Messaging push notifications enabled.</p>
+          <div class="specs">
+            <div>
+              <span class="spec-label">Size</span>
+              <span class="spec-value">24.60 MB</span>
+            </div>
+            <div>
+              <span class="spec-label">Commit</span>
+              <span class="spec-value mono">42d0952</span>
+            </div>
+          </div>
+          <a class="btn" href="https://github.com/chirag-work-xi/app-releases/releases/download/v1.0.0/crmbd365-employee-fcm.apk" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download APK
+          </a>
+          <div class="filename">crmbd365-employee-fcm.apk</div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3 class="app-title">PrimeCRM Employee</h3>
+            <span class="badge badge-live">LIVE FCM</span>
+          </div>
+          <span class="pkg">com.primecrm.employee</span>
+          <p class="summary">Signed release build with live Firebase Cloud Messaging push notifications enabled.</p>
+          <div class="specs">
+            <div>
+              <span class="spec-label">Size</span>
+              <span class="spec-value">17.44 MB</span>
+            </div>
+            <div>
+              <span class="spec-label">Commit</span>
+              <span class="spec-value mono">06c07cd</span>
+            </div>
+          </div>
+          <a class="btn" href="https://github.com/chirag-work-xi/app-releases/releases/download/v1.0.0/primecrm-employee-fcm.apk" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download APK
+          </a>
+          <div class="filename">primecrm-employee-fcm.apk</div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <h2 class="footer-title">Pending Items</h2>
+      <ul>
+        <li>In-app update popup</li>
+        <li>Platform FCM <code>google-services.json</code></li>
+      </ul>
+      <p class="footer-note">
+        Release archive: <a href="https://github.com/chirag-work-xi/app-releases/releases/tag/v1.0.0">v1.0.0 on GitHub Releases</a> &middot; Source code, keystores, and credentials are kept private.
+      </p>
+    </footer>
+  </main>
+</body>
+</html>
